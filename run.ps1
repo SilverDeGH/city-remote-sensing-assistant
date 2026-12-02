@@ -11,6 +11,9 @@ if (-not (Test-Path (Join-Path $Root 'index\chunks.json'))) {
 if (-not (Test-Path (Join-Path $Root 'models\bge-small-zh\model_quantized.onnx'))) {
     throw '缺少 models\bge-small-zh 向量模型。'
 }
+if (-not (Test-Path (Join-Path $Root 'index\course.sqlite3'))) {
+    throw '课程索引不完整。请导入课程 PDF 并构建索引后再启动。'
+}
 $env:PYTHONUTF8 = '1'
 $env:PYTHONPATH = Join-Path $Root 'app'
 & $Python (Join-Path $Root 'app\launcher.py')

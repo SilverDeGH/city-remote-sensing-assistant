@@ -10,4 +10,4 @@ out=[]
 for t in tests:
     api=t.pop('api');r=s.post('http://127.0.0.1:11439/api/'+api,json={**t,'think':False,'stream':False,'keep_alive':'60m','options':{'num_ctx':4096,'num_predict':128,'temperature':.2}},timeout=120)
     d=r.json();out.append({'api':api,'request':t,'response':d});print(json.dumps({'api':api,'response':d},ensure_ascii=False),flush=True)
-Path(r'E:\城市遥感助手\benchmarks\no-think-probe.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
+Path(__file__).resolve().parent.parent.joinpath('benchmarks','no-think-probe.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')

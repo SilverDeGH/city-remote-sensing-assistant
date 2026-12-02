@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parent.parent
 INDEX=Path(os.environ.get('URBAN_RS_INDEX',str(ROOT/'index')))
 DB=INDEX/'course.sqlite3'
 MODEL='urban-rs-fast:latest'
-OLLAMA='http://127.0.0.1:11439'
+OLLAMA=os.environ.get('URBAN_RS_OLLAMA_URL','http://'+os.environ.get('OLLAMA_HOST','127.0.0.1:11434'))
 _jieba=None
 def tokens(text):
     global _jieba

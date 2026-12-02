@@ -1,16 +1,17 @@
 """Service lifecycle for this installation only. Never terminates unrelated applications."""
 from pathlib import Path
-import os,sys,json,time,subprocess,ctypes,requests
+import os,sys,json,time,subprocess,ctypes,requests,shutil
 ROOT=Path(__file__).resolve().parent.parent
 API='http://127.0.0.1:8765'
-OLLAMA='http://127.0.0.1:11439'
+OLLAMA='http://127.0.0.1:11439' if (ROOT/'runtime/ollama/ollama.exe').exists() else 'http://127.0.0.1:11434'
 
 def environment():
     env=os.environ.copy()
     folders={'TEMP':'temp','TMP':'temp','UV_CACHE_DIR':'cache/uv','HF_HOME':'cache/huggingface','USERPROFILE':'runtime/profile','LOCALAPPDATA':'cache/local','APPDATA':'cache/roaming','XDG_CACHE_HOME':'cache/desktop','PYTHONPYCACHEPREFIX':'cache/pycache'}
     for name,relative in folders.items():
         folder=ROOT/relative;folder.mkdir(parents=True,exist_ok=True);env[name]=str(folder)
-    env.update({'PYTHONUTF8':'1','QT_API':'pyside6','OLLAMA_HOST':'127.0.0.1:11439','OLLAMA_MODELS':str(ROOT/'models/ollama')})
+    env.update({'PYTHONUTF8':'1','QT_API':'pyside6','OLLAMA_HOST':OLLAMA.removeprefix('http://')})
+    if (ROOT/'runtime/ollama/ollama.exe').exists():env['OLLAMA_MODELS']=str(ROOT/'models/ollama')
     return env
 
 def session():
@@ -22,7 +23,8 @@ def status():
     except Exception:return None
 
 def start():
-    p=subprocess.run([str(ROOT/'runtime/venv/Scripts/python.exe'),str(ROOT/'app/launcher.py'),'--no-browser'],cwd=ROOT/'app',env=environment(),capture_output=True,text=True,encoding='utf-8',errors='replace',creationflags=subprocess.CREATE_NO_WINDOW,timeout=100)
+    python=str(ROOT/'.venv/Scripts/python.exe' if (ROOT/'.venv/Scripts/python.exe').exists() else sys.executable)
+    p=subprocess.run([python,str(ROOT/'app/launcher.py'),'--no-browser'],cwd=ROOT/'app',env=environment(),capture_output=True,text=True,encoding='utf-8',errors='replace',creationflags=subprocess.CREATE_NO_WINDOW,timeout=100)
     if p.returncode:raise RuntimeError((p.stderr or p.stdout)[-1800:])
     if not status():raise RuntimeError('本地服务没有就绪，请查看 logs 目录。')
 

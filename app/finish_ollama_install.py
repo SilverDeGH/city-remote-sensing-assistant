@@ -1,6 +1,6 @@
 import sys,json,subprocess,zlib,struct
 from pathlib import Path
-ROOT=Path(r'E:\城市遥感助手')
+ROOT=Path(__file__).resolve().parent.parent
 entries=json.loads((ROOT/'downloads/ollama-zip-entries.json').read_text())
 url='https://github.com/ollama/ollama/releases/download/v0.40.16/ollama-windows-amd64.zip'
 for e in entries:
