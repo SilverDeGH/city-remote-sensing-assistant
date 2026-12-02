@@ -1,0 +1,28 @@
+# Local runtime and downloaded dependencies
+cache/
+runtime/
+downloads/
+models/
+temp/
+
+# Local course library and generated indexes
+sources/
+index/
+index-staging-*/
+index-failed-*/
+teacher/
+desktop-data/
+backups/
+exports/
+logs/
+
+# Generated evaluation artifacts and screenshots
+benchmarks/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Machine-specific launchers and packaged binaries
+*.lnk
+/*.exe
