@@ -1,6 +1,6 @@
 import io,sys,urllib.request,zipfile,concurrent.futures,json,struct,zlib,time,binascii
 from pathlib import Path
-ROOT=Path(r'E:\城市遥感助手')
+ROOT=Path(__file__).resolve().parent.parent
 url='https://github.com/ollama/ollama/releases/download/v0.40.16/ollama-windows-amd64.zip'
 with urllib.request.urlopen(urllib.request.Request(url,headers={'Range':'bytes=0-0'}),timeout=30) as r:direct=r.url
 entries=json.loads((ROOT/'downloads/ollama-zip-entries.json').read_text())

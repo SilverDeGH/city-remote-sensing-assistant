@@ -1,6 +1,6 @@
 import json,urllib.request,hashlib,sys,subprocess
 from pathlib import Path
-root=Path(r'E:\城市遥感助手')
+root=Path(__file__).resolve().parent.parent
 manifest=json.loads((root/'downloads/qwen3-4b-manifest.json').read_text(encoding='utf-8-sig'))
 blobs=root/'models/ollama/blobs';blobs.mkdir(parents=True,exist_ok=True)
 all_layers=[manifest['config'],*manifest['layers']]

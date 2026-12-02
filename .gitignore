@@ -22,6 +22,7 @@ benchmarks/
 # Python-generated files
 __pycache__/
 *.py[cod]
+.venv/
 
 # Machine-specific launchers and packaged binaries
 *.lnk

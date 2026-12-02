@@ -1,6 +1,6 @@
 import json,sys,subprocess,urllib.request,hashlib
 from pathlib import Path
-ROOT=Path(r'E:\城市遥感助手');manifest=json.loads((ROOT/'downloads/qwen3-4b-instruct-manifest.json').read_text(encoding='utf-8-sig'))
+ROOT=Path(__file__).resolve().parent.parent;manifest=json.loads((ROOT/'downloads/qwen3-4b-instruct-manifest.json').read_text(encoding='utf-8-sig'))
 blobs=ROOT/'models/ollama/blobs'
 for layer in [manifest['config'],*manifest['layers']]:
     digest=layer['digest'];target=blobs/digest.replace(':','-');url='https://registry.ollama.ai/v2/library/qwen3/blobs/'+digest

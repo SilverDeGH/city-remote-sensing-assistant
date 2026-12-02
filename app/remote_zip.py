@@ -23,4 +23,4 @@ with zipfile.ZipFile(r) as z:
     entries=[{'name':x.filename,'compressed':x.compress_size,'size':x.file_size,'offset':x.header_offset} for x in z.infolist()]
 print(json.dumps(entries))
 from pathlib import Path
-Path(r'E:\城市遥感助手\downloads\ollama-zip-entries.json').write_text(json.dumps(entries),encoding='utf-8')
+Path(__file__).resolve().parent.parent.joinpath('downloads','ollama-zip-entries.json').write_text(json.dumps(entries),encoding='utf-8')
